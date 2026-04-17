@@ -1229,3 +1229,13 @@ ro.bootanim.quiescent.enabled u:object_r:bootanim_config_prop:s0 exact bool
 
 # dck properties
 ro.gms.dck.eligible_wcc u:object_r:dck_prop:s0 exact int
+
+# GammaOS properties
+persist.gammaos.    u:object_r:persist_gammaos_prop:s0  prefix
+persist.gammargb.   u:object_r:persist_gammaos_prop:s0  prefix
+persist.gamma.      u:object_r:persist_gammaos_prop:s0  prefix
+sys.gammaos.        u:object_r:persist_gammaos_prop:s0  prefix
+ro.gammaos.         u:object_r:persist_gammaos_prop:s0  prefix
+sys.gamma_tweak_update  u:object_r:persist_gammaos_prop:s0  exact
+ctl.gammaos-nano        u:object_r:ctl_bootanim_prop:s0
+ctl.gammaos-ota         u:object_r:ctl_bootanim_prop:s0

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="title_shader_control">GammaOS Shadery</string>
+    <string name="label_shader_mode">Tryb shadera</string>
+    <string name="shader_none">Brak</string>
+    <string name="shader_blur_fill">Wypełnienie rozmyciem (EKSPERYMENTALNE)</string>
+    <string name="label_curv">Krzywizna ekranu</string>
+    <string name="label_blur_strength">Siła</string>
+    <string name="orientation_auto">Automatycznie</string>
+    <string name="btn_reset_crt">Przywróć CRT do domyślnych</string>
+    <string name="btn_reset_lcd3x">Przywróć LCD3x do domyślnych</string>
+    <string name="btn_reset_lcd_shader">Przywróć shader LCD do domyślnych</string>
+    <string name="btn_reset_blur_fill">Przywróć wypełnienie rozmyciem do domyślnych</string>
+    <string name="shader_custom_sksl">Niestandardowy (SkSL)</string>
+    <string name="shader_custom_vk">Niestandardowy (Vulkan)</string>
+    <string name="shader_custom_gl">Niestandardowy (GLSL)</string>
+    <string name="section_custom_params">Niestandardowy preset shadera</string>
+
+    <string name="label_custom_preset">Aktywny preset</string>
+    <string name="custom_no_preset">Nie wybrano presetu</string>
+    <string name="custom_searching">Wyszukiwanie presetów shaderów\u2026</string>
+    <string name="custom_preset_count">Znaleziono %d presetów</string>
+    <string name="label_custom_res_scale">Rozdzielczość bazowa</string>
+    <string name="res_scale_full">Pełna</string>
+    <string name="res_scale_3_4">3/4</string>
+    <string name="res_scale_1_2">1/2</string>
+    <string name="res_scale_1_4">1/4</string>
+    <string name="btn_browse_preset">Przeglądaj plik .slangp\u2026</string>
+    <string name="section_shader_params">Parametry shadera</string>
+    <string name="hint_search_shaders">Szukaj shader\u00f3w\u2026</string>
+</resources>

@@ -148,6 +148,10 @@ public:
         Region aboveOpaqueLayers;
         // The region of the output which should be considered dirty
         Region dirtyRegion;
+
+        // GammaOS: DualStack mirroring state
+        bool gammaDualStackSurfaceViewOnly{false};
+        std::optional<std::string> gammaDualStackTargetPackage;
     };
 
     virtual ~Output();

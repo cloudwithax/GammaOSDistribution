@@ -75,6 +75,8 @@ PRODUCT_COPY_FILES += \
         device/phh/treble/gammaos/daijisho/launcher3.tar.gz:system/etc/launcher3.tar.gz \
         device/phh/treble/gammaos/daijisho/launcherconfig.tar.gz:system/etc/launcherconfig.tar.gz \
         device/phh/treble/gammaos/customization.sh:system/bin/customization.sh \
+        device/phh/treble/gammaos/setup.sh:system/bin/setup.sh \
+        device/phh/treble/gammaos/nano_cache.sh:system/bin/nano_cache.sh \
         device/phh/treble/gammaos/aurora/AuroraStore_4.3.5.apk:system/product/app/aurora/AuroraStore_4.3.5.apk \
         device/phh/treble/gammaos/firefox/Firefox_120.0.1.apk:system/etc/Firefox_120.0.1.apk \
         device/phh/treble/gammaos/magisk/magisk.apk:system/etc/magisk.apk \
@@ -216,6 +218,19 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
 
 PRODUCT_PRODUCT_PROPERTIES += \
 	ro.setupwizard.mode=OPTIONAL \
+
+# GammaOS custom apps and services
+PRODUCT_PACKAGES += \
+    JoystickLedPicker \
+    ShaderControl \
+    DualStackControl \
+    GammaEQ \
+    GammaScreenMapper \
+    LaunchGuardControl \
+    SecondaryDisplayControl \
+    gammapad \
+    gammapad_restore \
+    evgrab
 
 # AOSP overlays
 PRODUCT_PACKAGES += \

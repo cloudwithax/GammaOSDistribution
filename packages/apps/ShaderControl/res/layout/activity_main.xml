@@ -1,0 +1,1081 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    android:background="@color/background"
+    tools:context=".MainActivity">
+
+    <TextView
+        android:id="@+id/title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/title_shader_control"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="@color/text_primary"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/label_mode"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/label_shader_mode"
+        android:textSize="16sp"
+        android:textColor="@color/text_primary"
+        android:layout_marginTop="16dp"
+        app:layout_constraintTop_toBottomOf="@id/title"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Horizontal, scrollable shader mode selector with scrollbar indicator -->
+    <HorizontalScrollView
+        android:id="@+id/modeScroller"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:fillViewport="true"
+        android:overScrollMode="ifContentScrolls"
+        android:scrollbars="horizontal"
+        android:fadeScrollbars="false"
+        android:scrollbarStyle="outsideOverlay"
+        android:scrollbarSize="4dp"
+        android:requiresFadingEdge="horizontal"
+        android:fadingEdgeLength="16dp"
+        app:layout_constraintTop_toBottomOf="@id/label_mode"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <RadioGroup
+            android:id="@+id/radioGroupMode"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/radioNone"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/shader_none"
+                android:background="@drawable/focusable_background" />
+
+            <RadioButton
+                android:id="@+id/radioCrt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:text="@string/shader_crt"
+                android:background="@drawable/focusable_background" />
+
+            <RadioButton
+                android:id="@+id/radioLcd3x"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:text="@string/shader_lcd3x"
+                android:background="@drawable/focusable_background" />
+
+            <RadioButton
+                android:id="@+id/radioLcdShader"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:text="@string/shader_lcd_shader"
+                android:background="@drawable/focusable_background" />
+
+            <RadioButton
+                android:id="@+id/radioBlurFill"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:text="@string/shader_blur_fill"
+                android:background="@drawable/focusable_background" />
+
+            <RadioButton
+                android:id="@+id/radioCustomSksl"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:text="@string/shader_custom_sksl"
+                android:background="@drawable/focusable_background" />
+
+            <RadioButton
+                android:id="@+id/radioCustomVk"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:text="@string/shader_custom_vk"
+                android:background="@drawable/focusable_background" />
+
+            <RadioButton
+                android:id="@+id/radioCustomGl"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:text="@string/shader_custom_gl"
+                android:background="@drawable/focusable_background" />
+        </RadioGroup>
+
+    </HorizontalScrollView>
+
+    <View
+        android:id="@+id/divider"
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:background="@color/divider"
+        android:layout_marginTop="16dp"
+        app:layout_constraintTop_toBottomOf="@id/modeScroller"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Scroll container for all parameter groups -->
+    <ScrollView
+        android:id="@+id/scrollParams"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        app:layout_constraintTop_toBottomOf="@id/divider"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:id="@+id/containerParams"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- CRT parameter group -->
+            <LinearLayout
+                android:id="@+id/groupCrt"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="8dp"
+                android:paddingBottom="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/section_crt_params"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_primary"
+                    android:textSize="18sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnResetCrt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/btn_reset_crt"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/reset_button_background"
+                    android:textColor="@android:color/white" />
+
+                <TextView
+                    android:id="@+id/hintScrollCrt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/hint_scroll_crt"
+                    android:textColor="@color/text_primary"
+                    android:textSize="12sp"
+                    android:layout_marginTop="4dp" />
+
+                <!-- Scan px -->
+                <TextView
+                    android:id="@+id/labelScanPx"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_scan_px"
+                    android:textColor="@color/text_primary"
+                    android:layout_marginTop="8dp" />
+
+                <SeekBar
+                    android:id="@+id/seekScanPx"
+                    android:layout_width="match_parent"
+                    android:layout_height="32dp"
+                    android:max="110"
+                    android:progressDrawable="@drawable/gamma_slider_track"
+                    android:thumb="@drawable/gamma_slider_thumb"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:background="@drawable/focusable_background" />
+
+                <TextView
+                    android:id="@+id/valueScanPx"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_primary" />
+
+                <!-- Scan strength -->
+                <TextView
+                    android:id="@+id/labelScanStrength"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_scan_strength"
+                    android:textColor="@color/text_primary"
+                    android:layout_marginTop="8dp" />
+
+                <SeekBar
+                    android:id="@+id/seekScanStrength"
+                    android:layout_width="match_parent"
+                    android:layout_height="32dp"
+                    android:max="100"
+                    android:progressDrawable="@drawable/gamma_slider_track"
+                    android:thumb="@drawable/gamma_slider_thumb"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:background="@drawable/focusable_background" />
+
+                <TextView
+                    android:id="@+id/valueScanStrength"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_primary" />
+
+                <!-- Curvature -->
+                <TextView
+                    android:id="@+id/labelCurv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_curv"
+                    android:textColor="@color/text_primary"
+                    android:layout_marginTop="8dp" />
+
+                <SeekBar
+                    android:id="@+id/seekCurv"
+                    android:layout_width="match_parent"
+                    android:layout_height="32dp"
+                    android:max="100"
+                    android:progressDrawable="@drawable/gamma_slider_track"
+                    android:thumb="@drawable/gamma_slider_thumb"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:background="@drawable/focusable_background" />
+
+                <TextView
+                    android:id="@+id/valueCurv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_primary" />
+
+                <!-- Vignette -->
+                <TextView
+                    android:id="@+id/labelVignette"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_vignette"
+                    android:textColor="@color/text_primary"
+                    android:layout_marginTop="8dp" />
+
+                <SeekBar
+                    android:id="@+id/seekVignette"
+                    android:layout_width="match_parent"
+                    android:layout_height="32dp"
+                    android:max="100"
+                    android:progressDrawable="@drawable/gamma_slider_track"
+                    android:thumb="@drawable/gamma_slider_thumb"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:background="@drawable/focusable_background" />
+
+                <TextView
+                    android:id="@+id/valueVignette"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_primary" />
+
+                <!-- Edge soft px -->
+                <TextView
+                    android:id="@+id/labelEdgeSoft"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_edge_soft_px"
+                    android:textColor="@color/text_primary"
+                    android:layout_marginTop="8dp" />
+
+                <SeekBar
+                    android:id="@+id/seekEdgeSoft"
+                    android:layout_width="match_parent"
+                    android:layout_height="32dp"
+                    android:max="320"
+                    android:progressDrawable="@drawable/gamma_slider_track"
+                    android:thumb="@drawable/gamma_slider_thumb"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:background="@drawable/focusable_background" />
+
+                <TextView
+                    android:id="@+id/valueEdgeSoft"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_primary" />
+
+                <!-- Blur intensity -->
+                <TextView
+                    android:id="@+id/labelBlur"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_blur_intensity"
+                    android:textColor="@color/text_primary"
+                    android:layout_marginTop="8dp" />
+
+                <SeekBar
+                    android:id="@+id/seekBlur"
+                    android:layout_width="match_parent"
+                    android:layout_height="32dp"
+                    android:max="100"
+                    android:progressDrawable="@drawable/gamma_slider_track"
+                    android:thumb="@drawable/gamma_slider_thumb"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:background="@drawable/focusable_background" />
+
+                <TextView
+                    android:id="@+id/valueBlur"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_primary" />
+            </LinearLayout>
+
+            <!-- LCD3x parameter group -->
+            <LinearLayout
+                android:id="@+id/groupLcd3x"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="16dp"
+                android:paddingBottom="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/section_lcd3x_params"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_primary"
+                    android:textSize="18sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnResetLcd3x"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/btn_reset_lcd3x"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/reset_button_background"
+                    android:textColor="@android:color/white" />
+
+                <TextView
+                    android:id="@+id/hintScrollLcd3x"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/hint_scroll_lcd3x"
+                    android:textColor="@color/text_primary"
+                    android:textSize="12sp"
+                    android:layout_marginTop="4dp" />
+
+                <!-- brighten_scanlines -->
+                <TextView
+                    android:id="@+id/labelBrightenScan"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_brighten_scan"
+                    android:textColor="@color/text_primary"
+                    android:layout_marginTop="8dp" />
+
+                <SeekBar
+                    android:id="@+id/seekBrightenScan"
+                    android:layout_width="match_parent"
+                    android:layout_height="32dp"
+                    android:max="900"
+                    android:progressDrawable="@drawable/gamma_slider_track"
+                    android:thumb="@drawable/gamma_slider_thumb"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:background="@drawable/focusable_background" />
+
+                <TextView
+                    android:id="@+id/valueBrightenScan"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_primary" />
+
+                <!-- brighten_lcd -->
+                <TextView
+                    android:id="@+id/labelBrightenLcd"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_brighten_lcd"
+                    android:textColor="@color/text_primary"
+                    android:layout_marginTop="8dp" />
+
+                <SeekBar
+                    android:id="@+id/seekBrightenLcd"
+                    android:layout_width="match_parent"
+                    android:layout_height="32dp"
+                    android:max="900"
+                    android:progressDrawable="@drawable/gamma_slider_track"
+                    android:thumb="@drawable/gamma_slider_thumb"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:background="@drawable/focusable_background" />
+
+                <TextView
+                    android:id="@+id/valueBrightenLcd"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_primary" />
+
+                <!-- grid_px_x -->
+                <TextView
+                    android:id="@+id/labelGridPxX"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_grid_px_x"
+                    android:textColor="@color/text_primary"
+                    android:layout_marginTop="8dp" />
+
+                <SeekBar
+                    android:id="@+id/seekGridPxX"
+                    android:layout_width="match_parent"
+                    android:layout_height="32dp"
+                    android:max="310"
+                    android:progressDrawable="@drawable/gamma_slider_track"
+                    android:thumb="@drawable/gamma_slider_thumb"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:background="@drawable/focusable_background" />
+
+                <TextView
+                    android:id="@+id/valueGridPxX"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_primary" />
+
+                <!-- grid_px_y -->
+                <TextView
+                    android:id="@+id/labelGridPxY"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_grid_px_y"
+                    android:textColor="@color/text_primary"
+                    android:layout_marginTop="8dp" />
+
+                <SeekBar
+                    android:id="@+id/seekGridPxY"
+                    android:layout_width="match_parent"
+                    android:layout_height="32dp"
+                    android:max="310"
+                    android:progressDrawable="@drawable/gamma_slider_track"
+                    android:thumb="@drawable/gamma_slider_thumb"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:background="@drawable/focusable_background" />
+
+                <TextView
+                    android:id="@+id/valueGridPxY"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_primary" />
+            </LinearLayout>
+
+            <!-- LCD shader parameter group -->
+            <LinearLayout
+                android:id="@+id/groupLcdShader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="16dp"
+                android:paddingBottom="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/section_lcd_shader_params"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_primary"
+                    android:textSize="18sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnResetLcdShader"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/btn_reset_lcd_shader"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/reset_button_background"
+                    android:textColor="@android:color/white" />
+
+                <TextView
+                    android:id="@+id/hintScrollLcdShader"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/hint_scroll_lcd_shader"
+                    android:textColor="@color/text_primary"
+                    android:textSize="12sp"
+                    android:layout_marginTop="4dp" />
+
+                <!-- response time -->
+                <TextView
+                    android:id="@+id/labelLcdResponseTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_lcd_response_time"
+                    android:textColor="@color/text_primary"
+                    android:layout_marginTop="8dp" />
+
+                <SeekBar
+                    android:id="@+id/seekLcdResponseTime"
+                    android:layout_width="match_parent"
+                    android:layout_height="32dp"
+                    android:max="780"
+                    android:progressDrawable="@drawable/gamma_slider_track"
+                    android:thumb="@drawable/gamma_slider_thumb"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:background="@drawable/focusable_background" />
+
+                <TextView
+                    android:id="@+id/valueLcdResponseTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_primary" />
+
+                <!-- scan strength -->
+                <TextView
+                    android:id="@+id/labelLcdScanStrength"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_lcd_scan_strength"
+                    android:textColor="@color/text_primary"
+                    android:layout_marginTop="8dp" />
+
+                <SeekBar
+                    android:id="@+id/seekLcdScanStrength"
+                    android:layout_width="match_parent"
+                    android:layout_height="32dp"
+                    android:max="100"
+                    android:progressDrawable="@drawable/gamma_slider_track"
+                    android:thumb="@drawable/gamma_slider_thumb"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:background="@drawable/focusable_background" />
+
+                <TextView
+                    android:id="@+id/valueLcdScanStrength"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_primary" />
+
+                <!-- subpixel strength -->
+                <TextView
+                    android:id="@+id/labelLcdSubpixelStrength"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_lcd_subpixel_strength"
+                    android:textColor="@color/text_primary"
+                    android:layout_marginTop="8dp" />
+
+                <SeekBar
+                    android:id="@+id/seekLcdSubpixelStrength"
+                    android:layout_width="match_parent"
+                    android:layout_height="32dp"
+                    android:max="100"
+                    android:progressDrawable="@drawable/gamma_slider_track"
+                    android:thumb="@drawable/gamma_slider_thumb"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:background="@drawable/focusable_background" />
+
+                <TextView
+                    android:id="@+id/valueLcdSubpixelStrength"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_primary" />
+
+                <!-- gap strength -->
+                <TextView
+                    android:id="@+id/labelLcdGapStrength"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_lcd_gap_strength"
+                    android:textColor="@color/text_primary"
+                    android:layout_marginTop="8dp" />
+
+                <SeekBar
+                    android:id="@+id/seekLcdGapStrength"
+                    android:layout_width="match_parent"
+                    android:layout_height="32dp"
+                    android:max="100"
+                    android:progressDrawable="@drawable/gamma_slider_track"
+                    android:thumb="@drawable/gamma_slider_thumb"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:background="@drawable/focusable_background" />
+
+                <TextView
+                    android:id="@+id/valueLcdGapStrength"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_primary" />
+
+                <!-- gap px -->
+                <TextView
+                    android:id="@+id/labelLcdGapPx"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_lcd_gap_px"
+                    android:textColor="@color/text_primary"
+                    android:layout_marginTop="8dp" />
+
+                <SeekBar
+                    android:id="@+id/seekLcdGapPx"
+                    android:layout_width="match_parent"
+                    android:layout_height="32dp"
+                    android:max="450"
+                    android:progressDrawable="@drawable/gamma_slider_track"
+                    android:thumb="@drawable/gamma_slider_thumb"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:background="@drawable/focusable_background" />
+
+                <TextView
+                    android:id="@+id/valueLcdGapPx"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_primary" />
+
+            </LinearLayout>
+
+            <!-- Blur fill parameter group -->
+            <LinearLayout
+                android:id="@+id/groupBlurFill"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="16dp"
+                android:paddingBottom="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/section_blur_fill_params"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_primary"
+                    android:textSize="18sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnResetBlurFill"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/btn_reset_blur_fill"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/reset_button_background"
+                    android:textColor="@android:color/white" />
+
+                <TextView
+                    android:id="@+id/hintScrollBlurFill"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/hint_scroll_blur_fill"
+                    android:textColor="@color/text_primary"
+                    android:textSize="12sp"
+                    android:layout_marginTop="4dp" />
+
+                <!-- sigma -->
+                <TextView
+                    android:id="@+id/labelBlurSigma"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_blur_sigma"
+                    android:textColor="@color/text_primary"
+                    android:layout_marginTop="8dp" />
+
+                <SeekBar
+                    android:id="@+id/seekBlurSigma"
+                    android:layout_width="match_parent"
+                    android:layout_height="32dp"
+                    android:max="639"
+                    android:progressDrawable="@drawable/gamma_slider_track"
+                    android:thumb="@drawable/gamma_slider_thumb"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:background="@drawable/focusable_background" />
+
+                <TextView
+                    android:id="@+id/valueBlurSigma"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_primary" />
+
+                <!-- blur scale -->
+                <TextView
+                    android:id="@+id/labelBlurScale"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_blur_scale"
+                    android:textColor="@color/text_primary"
+                    android:layout_marginTop="8dp" />
+
+                <SeekBar
+                    android:id="@+id/seekBlurScale"
+                    android:layout_width="match_parent"
+                    android:layout_height="32dp"
+                    android:max="375"
+                    android:progressDrawable="@drawable/gamma_slider_track"
+                    android:thumb="@drawable/gamma_slider_thumb"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:background="@drawable/focusable_background" />
+
+                <TextView
+                    android:id="@+id/valueBlurScale"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_primary" />
+
+                <!-- edge width -->
+                <TextView
+                    android:id="@+id/labelBlurEdgePx"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_blur_edge_px"
+                    android:textColor="@color/text_primary"
+                    android:layout_marginTop="8dp" />
+
+                <SeekBar
+                    android:id="@+id/seekBlurEdgePx"
+                    android:layout_width="match_parent"
+                    android:layout_height="32dp"
+                    android:max="4095"
+                    android:progressDrawable="@drawable/gamma_slider_track"
+                    android:thumb="@drawable/gamma_slider_thumb"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:background="@drawable/focusable_background" />
+
+                <TextView
+                    android:id="@+id/valueBlurEdgePx"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_primary" />
+
+                <!-- feather -->
+                <TextView
+                    android:id="@+id/labelBlurFeatherPx"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_blur_feather_px"
+                    android:textColor="@color/text_primary"
+                    android:layout_marginTop="8dp" />
+
+                <SeekBar
+                    android:id="@+id/seekBlurFeatherPx"
+                    android:layout_width="match_parent"
+                    android:layout_height="32dp"
+                    android:max="1024"
+                    android:progressDrawable="@drawable/gamma_slider_track"
+                    android:thumb="@drawable/gamma_slider_thumb"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:background="@drawable/focusable_background" />
+
+                <TextView
+                    android:id="@+id/valueBlurFeatherPx"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_primary" />
+
+                <!-- strength -->
+                <TextView
+                    android:id="@+id/labelBlurStrength"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_blur_strength"
+                    android:textColor="@color/text_primary"
+                    android:layout_marginTop="8dp" />
+
+                <SeekBar
+                    android:id="@+id/seekBlurStrength"
+                    android:layout_width="match_parent"
+                    android:layout_height="32dp"
+                    android:max="100"
+                    android:progressDrawable="@drawable/gamma_slider_track"
+                    android:thumb="@drawable/gamma_slider_thumb"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:background="@drawable/focusable_background" />
+
+                <TextView
+                    android:id="@+id/valueBlurStrength"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_primary" />
+
+                <!-- res scale -->
+                <TextView
+                    android:id="@+id/labelBlurResScale"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_blur_res_scale"
+                    android:textColor="@color/text_primary"
+                    android:layout_marginTop="8dp" />
+
+                <SeekBar
+                    android:id="@+id/seekBlurResScale"
+                    android:layout_width="match_parent"
+                    android:layout_height="32dp"
+                    android:max="90"
+                    android:progressDrawable="@drawable/gamma_slider_track"
+                    android:thumb="@drawable/gamma_slider_thumb"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:background="@drawable/focusable_background" />
+
+                <TextView
+                    android:id="@+id/valueBlurResScale"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_primary" />
+
+                <!-- luma threshold -->
+                <TextView
+                    android:id="@+id/labelBlurLumaThreshold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_blur_luma_threshold"
+                    android:textColor="@color/text_primary"
+                    android:layout_marginTop="8dp" />
+
+                <SeekBar
+                    android:id="@+id/seekBlurLumaThreshold"
+                    android:layout_width="match_parent"
+                    android:layout_height="32dp"
+                    android:max="300"
+                    android:progressDrawable="@drawable/gamma_slider_track"
+                    android:thumb="@drawable/gamma_slider_thumb"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:background="@drawable/focusable_background" />
+
+                <TextView
+                    android:id="@+id/valueBlurLumaThreshold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_primary" />
+
+                <!-- orientation -->
+                <TextView
+                    android:id="@+id/labelBlurOrientation"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_blur_orientation"
+                    android:textColor="@color/text_primary"
+                    android:layout_marginTop="8dp" />
+
+                <RadioGroup
+                    android:id="@+id/radioGroupBlurOrientation"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginTop="4dp">
+
+                    <RadioButton
+                        android:id="@+id/radioBlurOrientAuto"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/orientation_auto"
+                        android:background="@drawable/focusable_background" />
+
+                    <RadioButton
+                        android:id="@+id/radioBlurOrientVertical"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/orientation_vertical"
+                        android:background="@drawable/focusable_background" />
+
+                    <RadioButton
+                        android:id="@+id/radioBlurOrientHorizontal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/orientation_horizontal"
+                        android:background="@drawable/focusable_background" />
+                </RadioGroup>
+            </LinearLayout>
+
+            <!-- Custom shader preset group -->
+            <LinearLayout
+                android:id="@+id/groupCustom"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="16dp"
+                android:paddingBottom="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/section_custom_params"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_primary"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:id="@+id/labelCustomHint"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/hint_custom_sksl"
+                    android:textColor="@color/text_primary"
+                    android:textSize="12sp"
+                    android:layout_marginTop="4dp" />
+
+                <TextView
+                    android:id="@+id/labelActivePreset"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/custom_no_preset"
+                    android:textColor="@color/text_primary"
+                    android:textSize="14sp"
+                    android:textStyle="italic"
+                    android:layout_marginTop="8dp" />
+
+                <TextView
+                    android:id="@+id/labelPresetCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/custom_searching"
+                    android:textColor="@color/text_primary"
+                    android:textSize="12sp"
+                    android:layout_marginTop="8dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_custom_res_scale"
+                    android:textColor="@color/text_primary"
+                    android:textSize="14sp"
+                    android:layout_marginTop="12dp" />
+
+                <RadioGroup
+                    android:id="@+id/radioGroupCustomResScale"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="4dp">
+
+                    <RadioButton
+                        android:id="@+id/radioResFull"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/res_scale_full"
+                        android:background="@drawable/focusable_background" />
+
+                    <RadioButton
+                        android:id="@+id/radioRes3_4"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="@string/res_scale_3_4"
+                        android:background="@drawable/focusable_background" />
+
+                    <RadioButton
+                        android:id="@+id/radioRes1_2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="@string/res_scale_1_2"
+                        android:background="@drawable/focusable_background" />
+
+                    <RadioButton
+                        android:id="@+id/radioRes1_4"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="@string/res_scale_1_4"
+                        android:background="@drawable/focusable_background" />
+
+                </RadioGroup>
+
+                <!-- Dynamic shader parameter sliders (above file browser) -->
+                <LinearLayout
+                    android:id="@+id/containerShaderParams"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginTop="12dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnBrowsePreset"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/btn_browse_preset"
+                    android:focusable="true"
+                    android:textColor="@color/text_primary"
+                    app:strokeColor="@color/colorAccent"
+                    app:strokeWidth="2dp"
+                    app:cornerRadius="16dp"
+                    app:rippleColor="@color/colorAccent" />
+
+                <!-- Shader folder browser -->
+                <EditText
+                    android:id="@+id/editSearch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/hint_search_shaders"
+                    android:inputType="text"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="#80808080"
+                    android:textSize="14sp"
+                    android:layout_marginTop="12dp"
+                    android:padding="12dp"
+                    android:background="@drawable/focusable_background"
+                    android:focusable="true" />
+
+                <TextView
+                    android:id="@+id/labelCurrentPath"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/colorAccent"
+                    android:textSize="12sp"
+                    android:layout_marginTop="6dp"
+                    android:singleLine="true"
+                    android:ellipsize="start" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recyclerPresets"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:nestedScrollingEnabled="false" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

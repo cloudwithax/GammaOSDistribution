@@ -102,3 +102,7 @@ wakelock_use(audioserver)
 
 # Allow reading audio config props, e.g. af.fast_track_multiplier
 get_prop(audioserver, audio_config_prop)
+
+# GammaOS property access
+get_prop(audioserver, persist_gammaos_prop)
+get_prop(hal_audio, persist_gammaos_prop)

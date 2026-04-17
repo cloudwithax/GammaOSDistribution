@@ -400,6 +400,15 @@ SurfaceFlinger::SurfaceFlinger(Factory& factory) : SurfaceFlinger(factory, SkipI
 
     maxFrameBufferAcquiredBuffers = max_frame_buffer_acquired_buffers(2);
 
+    // GammaOS: DualStack - increase frame buffer count when dual display mirroring is active
+    if (base::GetBoolProperty("persist.gammaos.dualstack.enabled", false)) {
+        int dsBufs = base::GetIntProperty("persist.gammaos.dualstack.sf.max_fb_acquired_buffers", 4);
+        if (dsBufs > maxFrameBufferAcquiredBuffers) {
+            maxFrameBufferAcquiredBuffers = dsBufs;
+            ALOGI("GammaOS DualStack: maxFrameBufferAcquiredBuffers=%d", maxFrameBufferAcquiredBuffers);
+        }
+    }
+
     maxGraphicsWidth = std::max(max_graphics_width(0), 0);
     maxGraphicsHeight = std::max(max_graphics_height(0), 0);
 
@@ -763,6 +772,20 @@ void SurfaceFlinger::bootFinished() {
         mPowerAdvisor.onBootFinished();
         mBootStage = BootStage::FINISHED;
 
+        // GammaOS: DualStack late re-read (persist props not available at constructor time)
+        if (base::GetBoolProperty("persist.gammaos.dualstack.enabled", false)) {
+            int dsBufs = base::GetIntProperty("persist.gammaos.dualstack.sf.max_fb_acquired_buffers", 4);
+            if (dsBufs > maxFrameBufferAcquiredBuffers) {
+                maxFrameBufferAcquiredBuffers = dsBufs;
+                ALOGI("GammaOS DualStack (boot): maxFrameBufferAcquiredBuffers=%d", maxFrameBufferAcquiredBuffers);
+            }
+        }
+
+        // GammaOS: Initialize RGB sampler for LED control
+        if (mGammaRgbSampler) {
+            mGammaRgbSampler->onBootFinished();
+        }
+
         if (property_get_bool("sf.debug.show_refresh_rate_overlay", false)) {
             ON_MAIN_THREAD(enableRefreshRateOverlay(true));
         }
@@ -860,6 +883,12 @@ void SurfaceFlinger::init() {
     initializeDisplays();
 
     mPowerAdvisor.init();
+
+    // GammaOS: Create RGB sampler
+    mGammaRgbSampler = std::make_unique<GammaRgbSampler>(this);
+    if (mGammaRgbSampler) {
+        mGammaRgbSampler->start();
+    }
 
     char primeShaderCache[PROPERTY_VALUE_MAX];
     property_get("service.sf.prime_shader_cache", primeShaderCache, "1");

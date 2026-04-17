@@ -65,6 +65,7 @@
 #include "SurfaceTracing.h"
 #include "TracedOrdinal.h"
 #include "TransactionCallbackInvoker.h"
+#include "GammaRgbSampler.h"
 
 #include <atomic>
 #include <cstdint>
@@ -1520,6 +1521,10 @@ private:
     wp<IBinder> mActiveDisplayToken GUARDED_BY(mStateLock);
 
     const sp<WindowInfosListenerInvoker> mWindowInfosListenerInvoker;
+
+    // GammaOS: RGB color sampler for LED control
+    friend class GammaRgbSampler;
+    std::unique_ptr<GammaRgbSampler> mGammaRgbSampler;
 };
 
 } // namespace android

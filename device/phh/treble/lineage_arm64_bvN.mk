@@ -10,7 +10,7 @@ PRODUCT_NAME := lineage_arm64_bvN
 PRODUCT_DEVICE := phhgsi_arm64_ab
 PRODUCT_BRAND := google
 PRODUCT_SYSTEM_BRAND := google
-PRODUCT_MODEL := Anbernic RK3566
+PRODUCT_MODEL := GammaOS RGDS
 
 # Overwrite the inherited "emulator" characteristics
 PRODUCT_CHARACTERISTICS := device
